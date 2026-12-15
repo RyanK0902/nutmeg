@@ -1,0 +1,42 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Nutmeg options</title>
+<style>
+  body { font: 14px/1.5 system-ui, sans-serif; max-width: 560px; margin: 32px auto; padding: 0 16px; }
+  label { display: block; margin: 16px 0 4px; font-weight: 600; }
+  input[type=text], select { width: 100%; font: inherit; padding: 6px; box-sizing: border-box; }
+  button { font: inherit; padding: 6px 14px; }
+  .hint { color: #666; font-size: 13px; }
+  #mic-result.ok { color: #1a7f37; } #mic-result.bad { color: #c62828; }
+</style>
+<h1>Nutmeg</h1>
+
+<label>Microphone</label>
+<button id="allow-mic">Allow the microphone</button>
+<span id="mic-result"></span>
+<p class="hint">Chrome asks once; choose <b>Allow</b>. Nutmeg listens in the background from then on, on every tab.</p>
+
+<label for="server">Server address</label>
+<input type="text" id="server" spellcheck="false">
+<p class="hint">Where the Nutmeg server (or the stand-in) runs. <code>http://127.0.0.1:8811</code> when Chrome and the server are on the same machine.</p>
+
+<label for="lang">Language</label>
+<select id="lang">
+  <option value="en-GB">English (UK)</option>
+  <option value="en-US">English (US)</option>
+</select>
+
+<label for="corner">Minimap corner</label>
+<select id="corner">
+  <option value="top-right">Top right</option>
+  <option value="top-left">Top left</option>
+  <option value="bottom-right">Bottom right</option>
+  <option value="bottom-left">Bottom left</option>
+</select>
+
+<label><input type="checkbox" id="priceHidden"> Hide the price</label>
+<p class="hint">Hidden means not drawn anywhere. The minimap's ¢ button does the same.</p>
+
+<p id="saved" class="hint"></p>
+<script src="config.js"></script>
+<script src="options.js"></script>

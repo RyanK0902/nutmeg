@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "Nutmeg",
+  "version": "0.1.0",
+  "description": "Listens to what you say while you watch and draws the answer on a minimap.",
+  "permissions": [
+    "offscreen",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "sw.js"
+  },
+  "options_page": "options.html",
+  "action": {
+    "default_title": "Nutmeg: click to turn listening on or off (right-click for options)"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://tv.youtube.com/*",
+        "https://www.youtube.com/*",
+        "https://*.espn.com/*",
+        "http://127.0.0.1/*",
+        "http://localhost/*"
+      ],
+      "js": [
+        "config.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.whoscored.com/*"
+      ],
+      "js": [
+        "tab.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle-listening": {
+      "suggested_key": {
+        "default": "Alt+Shift+N"
+      },
+      "description": "Turn listening on or off"
+    }
+  }
+}
